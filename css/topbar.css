@@ -1,0 +1,39 @@
+/* ================================================================
+   TOPBAR.CSS — Sticky info bar, always visible
+   ================================================================ */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 600;
+  width: 100%;
+  height: var(--topbar-h);
+  background: var(--ink);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.topbar-inner { width:100%; display:flex; align-items:stretch; height:100%; }
+.tb-left  { display:flex; align-items:center; gap:20px; padding:0 20px; border-right:1px solid rgba(255,255,255,.1); flex-shrink:0; }
+.tb-left a, .tb-left span { font-size:11px; color:rgba(255,255,255,.6); display:flex; align-items:center; gap:6px; }
+.tb-left a:hover { color:#fff; }
+.tb-left i { font-size:9px; color:var(--gold); }
+.tb-ticker { flex:1; overflow:hidden; display:flex; align-items:center; border-right:1px solid rgba(255,255,255,.1); }
+.ticker-belt { display:flex; white-space:nowrap; animation:kp-belt 28s linear infinite; }
+.ticker-belt:hover { animation-play-state:paused; }
+.ticker-seg { display:inline-flex; align-items:center; gap:6px; padding:0 28px; font-size:11px; color:rgba(255,255,255,.5); }
+.ticker-seg i { font-size:9px; color:var(--gold); }
+.ticker-pip { display:inline-block; width:3px; height:3px; border-radius:50%; background:rgba(255,255,255,.15); vertical-align:middle; }
+@keyframes kp-belt { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+.tb-right { display:flex; align-items:stretch; flex-shrink:0; }
+.tb-right a, .tb-right button {
+  display:flex; align-items:center; gap:6px; padding:0 16px;
+  font-size:11px; color:rgba(255,255,255,.55); border:none; background:none;
+  border-left:1px solid rgba(255,255,255,.1); cursor:pointer;
+  font-family:'Outfit',sans-serif; white-space:nowrap;
+  transition:background var(--t), color var(--t);
+}
+.tb-right a:hover, .tb-right button:hover { background:rgba(255,255,255,.06); color:#fff; }
+.tb-right i { font-size:10px; }
+.tb-login { font-family:'Outfit',sans-serif; font-size:11px; }
+@media(max-width:900px) { .tb-left { display:none; } }
+@media(max-width:560px) { .tb-right a:not(.tb-wa) { display:none; } }

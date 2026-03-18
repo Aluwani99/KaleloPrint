@@ -1,0 +1,69 @@
+/* ================================================================
+   STATS.CSS — Clean stats strip
+   ================================================================ */
+.hp-stats {
+  background: var(--ink);
+  border-top: 1px solid rgba(255,255,255,.08);
+}
+.hp-stats-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  height: 80px;
+  gap: 0;
+}
+.hp-stat {
+  padding: 0 32px;
+  flex-shrink: 0;
+}
+.hp-stat-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 32px; line-height: 1;
+  color: #fff;
+}
+.hp-stat-num span { font-size: 18px; color: var(--red); margin-left: 2px; }
+.hp-stat-label {
+  font-size: 10px; letter-spacing: .1em; text-transform: uppercase;
+  color: rgba(255,255,255,.4);
+  margin-top: 2px;
+}
+.hp-stat-sep {
+  width: 1px; height: 40px; background: rgba(255,255,255,.1); flex-shrink: 0;
+}
+.hp-stat-sep--long { flex: 1; width: auto; background: transparent; }
+
+.hp-stat-cta {
+  display: flex; align-items: center; gap: 20px;
+  padding: 0 0 0 0;
+}
+.hp-stat-cta-text strong {
+  display: block;
+  font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; color: #fff;
+}
+.hp-stat-cta-text span {
+  font-size: 11.5px; color: rgba(255,255,255,.5);
+}
+.hp-stat-cta-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 20px;
+  background: var(--red); color: #fff;
+  font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase;
+  white-space: nowrap; flex-shrink: 0;
+  transition: background var(--t);
+}
+.hp-stat-cta-btn:hover { background: #fff; color: var(--ink); }
+
+@media(max-width: 1060px) {
+  .hp-stats-inner { height: auto; padding: 28px 24px; flex-wrap: wrap; gap: 24px; }
+  .hp-stat { padding: 0; }
+  .hp-stat-sep { display: none; }
+  .hp-stat-sep--long { display: none; }
+  .hp-stat-cta { width: 100%; justify-content: space-between; border-top: 1px solid rgba(255,255,255,.08); padding-top: 20px; }
+}
+@media(max-width: 600px) {
+  .hp-stat-cta { flex-direction: column; align-items: flex-start; }
+  .hp-stat-cta-btn { width: 100%; justify-content: center; padding: 13px; }
+}

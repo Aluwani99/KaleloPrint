@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Register / Login — Kalelo Print</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/pages.css">
+</head>
+<body>
+<div id="c-topbar"></div>
+<div id="c-navigation"></div>
+<div class="page-banner">
+  <div class="page-banner-inner">
+    <div>
+      <div class="breadcrumb"><a href="../index.html">Home</a><i class="fas fa-chevron-right"></i><span>Register / Login</span></div>
+      <div class="page-banner-rule"></div>
+      <h1>Register / Login</h1>
+      <p class="page-banner-desc">Create a free account or sign in to manage orders and enjoy faster checkout.</p>
+    </div>
+    <i class="fas fa-user-circle page-banner-icon"></i>
+  </div>
+</div>
+
+<div class="auth-wrap">
+  <div class="auth-card">
+    <div class="auth-card-hd">
+      <h2>My Account</h2>
+      <p>Sign in or create a free account to manage orders and get faster checkout.</p>
+    </div>
+    <div class="auth-tabs">
+      <button class="auth-tab active" onclick="switchTab(this,'login')">Login</button>
+      <button class="auth-tab" onclick="switchTab(this,'register')">Register</button>
+    </div>
+    <div class="auth-body">
+
+      <div id="tab-login" class="auth-panel active">
+        <div class="auth-social">
+          <button class="auth-soc-btn" onclick="KP.toast.show('Google login coming soon','info')"><i class="fab fa-google"></i>Google</button>
+          <button class="auth-soc-btn" onclick="KP.toast.show('Facebook login coming soon','info')"><i class="fab fa-facebook-f"></i>Facebook</button>
+        </div>
+        <div class="auth-divider">or login with email</div>
+        <div class="f-row"><label>Email Address</label><input type="email" id="lEmail" placeholder="you@example.co.za"></div>
+        <div class="f-row"><label>Password</label><input type="password" id="lPass" placeholder="••••••••"></div>
+        <button class="f-submit" onclick="doLogin()">Login to My Account</button>
+        <div class="auth-foot"><a href="#" onclick="KP.toast.show('Password reset email sent','info');return false">Forgot your password?</a> · <a href="#" onclick="switchTabById('register')">Create account</a></div>
+      </div>
+
+      <div id="tab-register" class="auth-panel">
+        <div class="auth-social">
+          <button class="auth-soc-btn" onclick="KP.toast.show('Google signup coming soon','info')"><i class="fab fa-google"></i>Google</button>
+          <button class="auth-soc-btn" onclick="KP.toast.show('Facebook signup coming soon','info')"><i class="fab fa-facebook-f"></i>Facebook</button>
+        </div>
+        <div class="auth-divider">or register with email</div>
+        <div class="f-grid2">
+          <div class="f-row"><label>First Name</label><input type="text" id="rFirst" placeholder="First name"></div>
+          <div class="f-row"><label>Last Name</label><input type="text" id="rLast" placeholder="Last name"></div>
+        </div>
+        <div class="f-row"><label>Email Address</label><input type="email" id="rEmail" placeholder="you@example.co.za"></div>
+        <div class="f-row"><label>Phone Number</label><input type="tel" id="rPhone" placeholder="+27 xx xxx xxxx"></div>
+        <div class="f-row"><label>Company Name (optional)</label><input type="text" id="rCompany" placeholder="Your company"></div>
+        <div class="f-row"><label>Password</label><input type="password" id="rPass" placeholder="Minimum 8 characters"></div>
+        <div class="f-row"><label>Confirm Password</label><input type="password" id="rPass2" placeholder="Repeat password"></div>
+        <div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:16px;font-size:13px;color:#444">
+          <input type="checkbox" id="rTerms" style="margin-top:3px;flex-shrink:0">
+          <label for="rTerms" style="text-transform:none;letter-spacing:0;font-weight:400;color:#444">I agree to the <a href="terms-conditions.html" style="color:var(--red)">Terms & Conditions</a> and <a href="privacy-policy.html" style="color:var(--red)">Privacy Policy</a></label>
+        </div>
+        <button class="f-submit" onclick="doRegister()">Create My Account</button>
+        <div class="auth-foot">Already have an account? <a href="#" onclick="switchTabById('login')">Login here</a></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+<div id="c-footer"></div><div id="c-modals"></div><div id="c-cart"></div><div id="c-wa"></div>
+<script src="../../js/page-loader.js"></script>
+<script src="../../js/supabase.js"></script>
+<script src="../../js/main.js"></script>
+<script>
+document.addEventListener('kp:ready',()=>{ if(typeof KP!=='undefined') KP.cart.render(); });
+
+/* Tab switching */
+function switchTab(btn, id) {
+  document.querySelectorAll('.auth-tab').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.auth-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-' + id).classList.add('active');
+}
+function switchTabById(id) {
+  document.querySelectorAll('.auth-tab').forEach((b,i) => b.classList.toggle('active', i===(id==='login'?0:1)));
+  document.querySelectorAll('.auth-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+}
+
+/* LOGIN — calls Supabase Auth */
+function doLogin() {
+  const email = document.getElementById('lEmail').value.trim();
+  const pass  = document.getElementById('lPass').value;
+  const btn   = document.querySelector('#tab-login .f-submit');
+  DB.auth.login(email, pass, btn);
+}
+
+/* REGISTER — calls Supabase Auth + saves profile */
+function doRegister() {
+  const firstName = document.getElementById('rFirst').value.trim();
+  const lastName  = document.getElementById('rLast').value.trim();
+  const email     = document.getElementById('rEmail').value.trim();
+  const phone     = document.getElementById('rPhone').value.trim();
+  const company   = document.getElementById('rCompany').value.trim();
+  const password  = document.getElementById('rPass').value;
+  const passConf  = document.getElementById('rPass2').value;
+  const terms     = document.getElementById('rTerms').checked;
+  const btn       = document.querySelector('#tab-register .f-submit');
+
+  if (password !== passConf) { KP.toast.show('Passwords do not match', 'error'); return; }
+  if (!terms) { KP.toast.show('Please accept the Terms & Conditions', 'error'); return; }
+
+  DB.auth.register({ firstName, lastName, email, phone, company, password }, btn);
+}
+
+/* FORGOT PASSWORD */
+function doForgotPassword() {
+  const email = document.getElementById('lEmail').value.trim();
+  DB.auth.forgotPassword(email);
+}
+
+/* Handle password reset redirect */
+const urlParams = new URLSearchParams(window.location.search);
+if (urlParams.get('reset') === 'true') {
+  switchTabById('login');
+  setTimeout(() => KP?.toast?.show('Enter your new password below', 'info'), 800);
+}
+
+/* If already logged in, redirect to account */
+window.addEventListener('load', () => {
+  if (DB.auth.isLoggedIn()) {
+    window.location.href = 'my-account.html';
+  }
+});
+</script>
+</body></html>

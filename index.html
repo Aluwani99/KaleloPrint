@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kalelo Print — Professional printing and branding in Sandton, Gauteng. Flyers, banners, apparel, signage, sublimation. Fast turnaround, free delivery over R500.">
+  <title>Kalelo Print — Sandton, Gauteng</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🖨️</text></svg>">
+</head>
+<body>
+
+  <!-- Both sticky bars -->
+  <div id="c-topbar"></div>
+  <div id="c-navigation"></div>
+
+  <!-- ONE section — the hero. That's it. Everything else is its own page. -->
+  <main>
+    <div id="c-hero"></div>
+  </main>
+
+  <!-- Footer always at bottom -->
+  <div id="c-footer"></div>
+
+  <!-- Overlays -->
+  <div id="c-modals"></div>
+  <div id="c-cart-sidebar"></div>
+  <div id="c-whatsapp"></div>
+
+  <script>
+    async function load(id, file) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      try {
+        const r = await fetch('components/' + file);
+        if (r.ok) el.innerHTML = await r.text();
+      } catch(e) { console.warn('[KP]', file, e.message); }
+    }
+    async function init() {
+      await Promise.all([
+        load('c-topbar',      'topbar.html'),
+        load('c-navigation',  'navigation.html'),
+        load('c-modals',      'modals.html'),
+        load('c-cart-sidebar','cart-sidebar.html'),
+        load('c-whatsapp',    'whatsapp.html'),
+      ]);
+      await load('c-hero',   'hero.html');
+      await load('c-footer', 'footer.html');
+      document.dispatchEvent(new Event('kp:ready'));
+    }
+    init();
+  </script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('kp:ready', () => {
+      if (typeof KP !== 'undefined') KP.cart.render();
+    });
+  </script>
+</body>
+</html>

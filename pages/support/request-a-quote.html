@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Request a Quote — Kalelo Print</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/pages.css">
+</head>
+<body>
+<div id="c-topbar"></div>
+<div id="c-navigation"></div>
+<div class="page-banner">
+  <div class="page-banner-inner">
+    <div>
+      <div class="breadcrumb"><a href="../../index.html">Home</a><i class="fas fa-chevron-right"></i><span>Request a Quote</span></div>
+      <div class="page-banner-rule"></div>
+      <h1>Request a <em>Quote</em></h1>
+      <p class="page-banner-desc">Tell us what you need and we'll respond with a detailed quote within 2 business hours.</p>
+    </div>
+    <i class="fas fa-file-invoice page-banner-icon"></i>
+  </div>
+</div>
+<div class="quote-grid">
+  <div class="quote-left">
+    <h2 style="font-family:'Bebas Neue',sans-serif;font-size:40px;margin-bottom:6px;padding-bottom:14px;border-bottom:var(--border-thick)">Tell Us About Your Job</h2>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:28px">Fields marked <span style="color:var(--red)">*</span> are required. We'll never share your details with third parties.</p>
+    <form onsubmit="submitQ();return false">
+      <div class="f-grid2">
+        <div class="f-row"><label>First Name *</label><input type="text" id="qf" placeholder="First name" required></div>
+        <div class="f-row"><label>Last Name *</label><input type="text" id="ql" placeholder="Last name" required></div>
+      </div>
+      <div class="f-row"><label>Email Address *</label><input type="email" id="qe" placeholder="you@example.co.za" required></div>
+      <div class="f-row"><label>Phone Number *</label><input type="tel" id="qp" placeholder="+27 xx xxx xxxx" required></div>
+      <div class="f-row"><label>Company Name</label><input type="text" placeholder="Your company (optional)"></div>
+      <div class="f-row">
+        <label>Product / Service *</label>
+        <select id="qprod" required style="background:transparent">
+          <option value="">— Select product —</option>
+          <option>Digital Printing (Flyers, Brochures, Leaflets)</option>
+          <option>Business Cards</option>
+          <option>Signage &amp; Banners</option>
+          <option>Branded Apparel (T-Shirts, Hoodies)</option>
+          <option>Sublimation (Mugs, Tumblers, Gifts)</option>
+          <option>Calendars</option>
+          <option>Laser Engraving</option>
+          <option>3D Letter Fabrication</option>
+          <option>Website Design</option>
+          <option>Graphic Design</option>
+          <option>Other / Custom</option>
+        </select>
+      </div>
+      <div class="f-grid2">
+        <div class="f-row"><label>Quantity</label><input type="text" placeholder="e.g. 500"></div>
+        <div class="f-row"><label>Required By</label><input type="date"></div>
+      </div>
+      <div class="f-row"><label>Job Description & Requirements *</label><textarea id="qd" rows="5" placeholder="Size, colour, finish, material, special requirements, reference designs..." required></textarea></div>
+      <div class="f-row">
+        <label>Artwork Status</label>
+        <div style="display:flex;flex-wrap:wrap;gap:16px;margin-top:6px">
+          <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;text-transform:none;letter-spacing:0;font-weight:400;color:var(--ink)"><input type="radio" name="art" value="ready" checked> Artwork ready</label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;text-transform:none;letter-spacing:0;font-weight:400;color:var(--ink)"><input type="radio" name="art" value="need"> Need design help</label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;text-transform:none;letter-spacing:0;font-weight:400;color:var(--ink)"><input type="radio" name="art" value="partial"> Partial artwork</label>
+        </div>
+      </div>
+      <button type="submit" class="f-submit"><i class="fas fa-paper-plane"></i>&nbsp; Submit Quote Request</button>
+    </form>
+  </div>
+  <div class="quote-vr"></div>
+  <div class="quote-right">
+    <h3 style="font-family:'Syne',sans-serif;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--cream);margin-bottom:24px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.1)">Why Get a Quote?</h3>
+    <div class="quote-side-item"><div class="quote-side-icon"><i class="fas fa-bolt"></i></div><div><div class="quote-side-title">2-Hour Response</div><div class="quote-side-desc">We respond to all quote requests within 2 business hours during operating hours.</div></div></div>
+    <div class="quote-side-item"><div class="quote-side-icon"><i class="fas fa-tag"></i></div><div><div class="quote-side-title">Best Pricing</div><div class="quote-side-desc">Custom quotes ensure accurate pricing for your exact quantity, size and spec requirements.</div></div></div>
+    <div class="quote-side-item"><div class="quote-side-icon"><i class="fas fa-palette"></i></div><div><div class="quote-side-title">Free Design Advice</div><div class="quote-side-desc">Our team advises on materials, finishes and specs to achieve the best result for your budget.</div></div></div>
+    <div class="quote-side-item"><div class="quote-side-icon"><i class="fas fa-shield-alt"></i></div><div><div class="quote-side-title">No Obligation</div><div class="quote-side-desc">Quotes are completely free with no pressure to proceed. Your information stays private.</div></div></div>
+    <div style="border-top:1px solid rgba(255,255,255,.1);padding-top:22px;margin-top:8px">
+      <div style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(245,240,232,.35);margin-bottom:14px">Or Contact Us Directly</div>
+      <a href="tel:+27113456789" style="display:flex;align-items:center;gap:10px;color:rgba(245,240,232,.7);font-size:13px;margin-bottom:10px"><i class="fas fa-phone" style="color:var(--red);width:16px"></i>+27 11 345 6789</a>
+      <a href="mailto:quotes@kaleloprint.co.za" style="display:flex;align-items:center;gap:10px;color:rgba(245,240,232,.7);font-size:13px;margin-bottom:16px"><i class="fas fa-envelope" style="color:var(--red);width:16px"></i>quotes@kaleloprint.co.za</a>
+      <a href="https://wa.me/27831234567?text=Hi%20Kalelo%20Print!%20I%20need%20a%20quote." target="_blank" style="display:flex;align-items:center;justify-content:center;gap:8px;background:var(--green);color:#fff;padding:13px;font-family:'Syne',sans-serif;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase"><i class="fab fa-whatsapp" style="font-size:16px"></i>Quote via WhatsApp</a>
+      <div style="margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1)">
+        <div style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(245,240,232,.35);margin-bottom:10px">Operating Hours</div>
+        <div style="font-size:13px;color:rgba(245,240,232,.55);line-height:2">Mon–Fri <strong style="color:var(--cream)">8am – 5pm</strong><br>Saturday <strong style="color:var(--cream)">9am – 1pm</strong><br>Sunday <strong style="color:rgba(245,240,232,.25)">Closed</strong></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="c-footer"></div><div id="c-modals"></div><div id="c-cart"></div><div id="c-wa"></div>
+<script src="../../js/page-loader.js"></script>
+<script src="../../js/supabase.js"></script>
+<script src="../../js/main.js"></script>
+<script>
+document.addEventListener('kp:ready', () => { if (typeof KP !== 'undefined') KP.cart.render(); });
+
+function submitQ() {
+  const btn = document.querySelector('.f-submit');
+  DB.quotes.submit({
+    firstName:     document.getElementById('qf')?.value.trim(),
+    lastName:      document.getElementById('ql')?.value.trim(),
+    email:         document.getElementById('qe')?.value.trim(),
+    phone:         document.getElementById('qp')?.value.trim(),
+    company:       document.querySelector('input[placeholder="Your company (optional)"]')?.value.trim(),
+    product:       document.getElementById('qprod')?.value,
+    quantity:      document.querySelector('input[placeholder="e.g. 500"]')?.value,
+    requiredBy:    document.querySelector('input[type=date]')?.value,
+    description:   document.getElementById('qd')?.value.trim(),
+    artworkStatus: document.querySelector('input[name="art"]:checked')?.value || 'ready',
+  }, btn);
+}
+</script>
+</body>
+</html>

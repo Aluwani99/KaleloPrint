@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>My Orders — Kalelo Print</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/pages.css">
+</head>
+<body>
+<div id="c-topbar"></div>
+<div id="c-navigation"></div>
+<div class="page-banner">
+  <div class="page-banner-inner">
+    <div>
+      <div class="breadcrumb"><a href="../index.html">Home</a><i class="fas fa-chevron-right"></i><a href="my-account.html">My Account</a><i class="fas fa-chevron-right"></i><span>My Orders</span></div>
+      <div class="page-banner-rule"></div>
+      <h1>My Orders</h1>
+      <p class="page-banner-desc">View, track and manage all your Kalelo Print orders.</p>
+    </div>
+    <i class="fas fa-box page-banner-icon"></i>
+  </div>
+</div>
+
+<div class="page-wrap">
+  <aside class="page-sidebar"><div class="page-sidebar-label"><i class="fas fa-life-ring"></i>Support</div><nav class="page-nav"><a href="my-account.html"><i class="fas fa-user-circle"></i>My Account</a><a href="my-orders.html" class="active"><i class="fas fa-box"></i>My Orders</a><a href="request-a-quote.html"><i class="fas fa-file-invoice"></i>Request a Quote</a><a href="artwork-guidelines.html"><i class="fas fa-palette"></i>Artwork Guidelines</a><a href="shipping-policy.html"><i class="fas fa-truck"></i>Shipping Policy</a><a href="returns-refunds.html"><i class="fas fa-undo"></i>Returns & Refunds</a><a href="privacy-policy.html"><i class="fas fa-shield-alt"></i>Privacy Policy</a><a href="terms-conditions.html"><i class="fas fa-file-contract"></i>Terms & Conditions</a><a href="request-a-quote.html" class="nav-cta"><i class="fas fa-paper-plane"></i>Get a Free Quote</a></nav></aside>
+  <div class="page-sidebar-vr"></div>
+  <div class="page-content">
+    <div style="display:flex;border-bottom:var(--border-thick);margin-bottom:28px;overflow-x:auto;scrollbar-width:none">
+      <button class="filt active" onclick="filterOrders('all',this)" style="height:44px">All (7)</button>
+      <button class="filt" onclick="filterOrders('processing',this)" style="height:44px">Processing (1)</button>
+      <button class="filt" onclick="filterOrders('shipped',this)" style="height:44px">Shipped (1)</button>
+      <button class="filt" onclick="filterOrders('delivered',this)" style="height:44px">Delivered (5)</button>
+    </div>
+    <div id="ordersWrap">
+      <div id="ordersContainer"><div class="order-card" data-status="processing">
+        <div class="order-head"><span class="order-num">KP-281047</span><span class="order-date">4 Mar 2025</span><span class="status-pill processing">Processing</span></div>
+        <div class="order-body"><div><div class="order-prod-name">Business Cards (500) + A5 Flyers (200)</div><div class="order-prod-meta">ETA: 7 March 2025 · Sandton delivery</div></div><div class="order-total"><small>Total</small>R840.00</div></div>
+        <div style="border-top:var(--border);display:flex"><button class="btn btn-outline" style="padding:10px 18px;font-size:11px;border:none;border-right:var(--border)" onclick="KP.toast.show('Tracking info sent to your email','info')"><i class="fas fa-map-marker-alt"></i> Track</button><button class="btn btn-outline" style="padding:10px 18px;font-size:11px;border:none" onclick="KP.toast.show('Invoice downloading...','info')"><i class="fas fa-file-pdf"></i> Invoice</button></div>
+      </div>
+      <div class="order-card" data-status="shipped">
+        <div class="order-head"><span class="order-num">KP-277100</span><span class="order-date">25 Feb 2025</span><span class="status-pill shipped">Shipped</span></div>
+        <div class="order-body"><div><div class="order-prod-name">Branded T-Shirts × 20 (Sublimation)</div><div class="order-prod-meta">Courier: Courier Guy · Tracking: CG8829401</div></div><div class="order-total"><small>Total</small>R1,200.00</div></div>
+        <div style="border-top:var(--border);display:flex"><button class="btn btn-outline" style="padding:10px 18px;font-size:11px;border:none;border-right:var(--border)" onclick="KP.toast.show('Opening courier tracking...','info')"><i class="fas fa-map-marker-alt"></i> Track</button><button class="btn btn-outline" style="padding:10px 18px;font-size:11px;border:none" onclick="KP.toast.show('Invoice downloading...','info')"><i class="fas fa-file-pdf"></i> Invoice</button></div>
+      </div>
+      <div class="order-card" data-status="delivered">
+        <div class="order-head"><span class="order-num">KP-274903</span><span class="order-date">14 Feb 2025</span><span class="status-pill delivered">Delivered</span></div>
+        <div class="order-body"><div><div class="order-prod-name">Pull-Up Banners × 2</div><div class="order-prod-meta">Delivered 17 Feb 2025</div></div><div class="order-total"><small>Total</small>R1,700.00</div></div>
+        <div style="border-top:var(--border);display:flex"><button class="btn btn-outline" style="padding:10px 18px;font-size:11px;border:none;border-right:var(--border)" onclick="KP.cart.add(16,'Pull-Up Banner',750,'fa-image');KP.toast.show('Reorder added to cart!','success')"><i class="fas fa-redo"></i> Reorder</button><button class="btn btn-outline" style="padding:10px 18px;font-size:11px;border:none" onclick="KP.toast.show('Invoice downloading...','info')"><i class="fas fa-file-pdf"></i> Invoice</button></div>
+      </div>
+      <div class="order-card" data-status="delivered">
+        <div class="order-head"><span class="order-num">KP-268541</span><span class="order-date">5 Jan 2025</span><span class="status-pill delivered">Delivered</span></div>
+        <div class="order-body"><div><div class="order-prod-name">A2 Wall Calendars × 50</div><div class="order-prod-meta">Delivered 8 Jan 2025 · Nationwide courier</div></div><div class="order-total"><small>Total</small>R2,280.00</div></div>
+        <div style="border-top:var(--border);display:flex"><button class="btn btn-outline" style="padding:10px 18px;font-size:11px;border:none;border-right:var(--border)" onclick="KP.cart.add(1,'A2 Wall Calendar',220,'fa-calendar-alt');KP.toast.show('Reorder added!','success')"><i class="fas fa-redo"></i> Reorder</button><button class="btn btn-outline" style="padding:10px 18px;font-size:11px;border:none"><i class="fas fa-file-pdf"></i> Invoice</button></div>
+      </div>
+    </div>
+    <div style="text-align:center;padding:24px;border-top:var(--border);color:var(--muted);font-size:13px">Showing 4 of 7 orders · <a href="#" onclick="KP.toast.show('Loading older orders...','info');return false" style="color:var(--red);font-weight:600">Load older orders</a></div>
+  </div>
+</div>
+<div id="c-footer"></div><div id="c-modals"></div><div id="c-cart"></div><div id="c-wa"></div>
+<script src="../../js/page-loader.js"></script>
+<script src="../../js/supabase.js"></script>
+<script src="../../js/main.js"></script>
+<script>
+document.addEventListener('kp:ready', () => { if (typeof KP !== 'undefined') KP.cart.render(); });
+
+let _allOrders = [];
+let _activeFilter = 'all';
+
+/* Filter buttons */
+function filterOrders(status, btn) {
+  _activeFilter = status;
+  document.querySelectorAll('.filt').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const filtered = status === 'all' ? _allOrders : _allOrders.filter(o => o.status === status);
+  DB.orders.renderCards(filtered, 'ordersContainer');
+}
+
+/* Load real orders from Supabase */
+async function loadOrders() {
+  if (!DB.auth.isLoggedIn()) {
+    window.location.href = 'register.html?from=/pages/support/my-orders.html';
+    return;
+  }
+  const container = document.getElementById('ordersContainer');
+  if (container) container.innerHTML = '<div style="padding:32px;text-align:center;color:var(--muted)"><i class="fas fa-spinner fa-spin" style="font-size:1.5rem;display:block;margin-bottom:10px"></i>Loading orders...</div>';
+
+  _allOrders = await DB.orders.loadAll();
+
+  // Update filter button counts
+  const counts = { all: _allOrders.length };
+  ['processing','shipped','delivered','cancelled'].forEach(s => {
+    counts[s] = _allOrders.filter(o => o.status === s).length;
+  });
+  document.querySelectorAll('.filt').forEach(btn => {
+    const txt = btn.textContent.replace(/\s*\(.*\)/, '').trim();
+    const key = txt.toLowerCase();
+    if (counts[key] !== undefined) btn.textContent = `${txt} (${counts[key]})`;
+  });
+
+  DB.orders.renderCards(_allOrders, 'ordersContainer');
+}
+
+window.addEventListener('load', loadOrders);
+</script>
+</body></html>

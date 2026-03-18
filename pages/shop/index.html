@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="description" content="Shop all products — Kalelo Print, Sandton. Flyers, banners, apparel, calendars, sublimation, signage and more. Fast delivery across Gauteng.">
+<title>Shop — Kalelo Print</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/pages.css">
+<style>
+/* ── Shop-specific overrides ── */
+.shop-layout       { max-width:var(--max-width); margin:0 auto; display:grid; grid-template-columns:260px 3px 1fr; }
+.shop-sidebar-vr   { background:var(--ink); }
+.shop-sidebar      { padding:0; border-right:var(--border-thick); position:sticky; top:calc(var(--topbar-h) + var(--nav-h)); max-height:calc(100vh - var(--topbar-h) - var(--nav-h)); overflow-y:auto; align-self:start; }
+.shop-filter-lbl   { font-family:'Syne',sans-serif; font-size:10px; font-weight:800; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); padding:18px 24px 12px; border-bottom:var(--border); display:flex; align-items:center; gap:8px; }
+.shop-filter-lbl i { color:var(--gold); }
+.cat-link          { display:flex; align-items:center; gap:10px; padding:13px 24px; font-size:13px; font-weight:500; color:var(--ink); border-bottom:var(--border); transition:all var(--t); cursor:pointer; }
+.cat-link i        { font-size:11px; color:var(--red); width:14px; text-align:center; flex-shrink:0; }
+.cat-link .cat-ct  { margin-left:auto; font-size:10px; background:rgba(26,26,26,.08); padding:2px 7px; }
+.cat-link:hover, .cat-link.active { background:var(--ink); color:var(--cream); }
+.cat-link:hover i, .cat-link.active i { color:var(--gold) !important; }
+.cat-link:hover .cat-ct, .cat-link.active .cat-ct { background:rgba(255,255,255,.12); color:var(--cream); }
+.price-range       { padding:18px 24px; border-bottom:var(--border); }
+.price-range label { display:block; font-size:10px; letter-spacing:.12em; text-transform:uppercase; font-weight:600; color:var(--muted); margin-bottom:10px; }
+.price-range input[type=range] { width:100%; accent-color:var(--red); }
+.price-range .pr-vals { display:flex; justify-content:space-between; font-size:11px; color:var(--muted); margin-top:4px; }
+.sort-wrap         { padding:18px 24px; border-bottom:var(--border); }
+.sort-wrap label   { display:block; font-size:10px; letter-spacing:.12em; text-transform:uppercase; font-weight:600; color:var(--muted); margin-bottom:8px; }
+.sort-wrap select  { width:100%; padding:9px 12px; border:var(--border); background:var(--cream); font-family:'Outfit',sans-serif; font-size:13px; color:var(--ink); outline:none; -webkit-appearance:none; cursor:pointer; }
+.shop-main         { background:var(--cream); background-image:var(--grain); }
+.shop-toolbar      { display:flex; align-items:center; justify-content:space-between; padding:14px 28px; border-bottom:var(--border-thick); flex-wrap:wrap; gap:12px; }
+.shop-toolbar-count { font-family:'Syne',sans-serif; font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; }
+.shop-toolbar-count span { color:var(--red); }
+.view-btns         { display:flex; }
+.view-btn          { width:36px; height:36px; border:var(--border); display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:13px; background:none; border-right:none; transition:all var(--t); }
+.view-btn:last-child { border-right:var(--border); }
+.view-btn.active, .view-btn:hover { background:var(--ink); color:var(--cream); border-color:var(--ink); }
+.shop-grid         { display:grid; grid-template-columns:repeat(3,1fr); border-left:var(--border); }
+.shop-grid.list-view { grid-template-columns:1fr; }
+.shop-grid.list-view .prod { flex-direction:row; }
+.shop-grid.list-view .prod-img { width:180px; height:140px; flex-shrink:0; border-bottom:none; border-right:var(--border); }
+.shop-empty        { text-align:center; padding:80px 40px; color:var(--muted); grid-column:1/-1; }
+.shop-empty i      { font-size:3rem; opacity:.3; margin-bottom:16px; display:block; }
+.no-more           { text-align:center; padding:28px; border-top:var(--border); color:var(--muted); font-size:13px; }
+@media(max-width:1024px){ .shop-grid{grid-template-columns:repeat(2,1fr);} }
+@media(max-width:860px){
+  .shop-layout{grid-template-columns:1fr;}
+  .shop-sidebar-vr{display:none;}
+  .shop-sidebar{position:static;max-height:none;border-right:none;border-bottom:var(--border-thick);}
+  .shop-grid{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:480px){ .shop-grid{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+<div id="c-topbar"></div>
+<div id="c-navigation"></div>
+
+<!-- Page Banner -->
+<div class="page-banner">
+  <div class="page-banner-inner">
+    <div>
+      <div class="breadcrumb">
+        <a href="../../index.html">Home</a>
+        <i class="fas fa-chevron-right"></i>
+        <span>Shop</span>
+      </div>
+      <div class="page-banner-rule"></div>
+      <h1>All <em>Products</em></h1>
+      <p class="page-banner-desc">Browse our full product range — from business cards to large-format banners. Quality printing, fast delivery.</p>
+    </div>
+    <i class="fas fa-store page-banner-icon"></i>
+  </div>
+</div>
+
+<!-- Shop Layout -->
+<div class="shop-layout">
+
+  <!-- Sidebar filters -->
+  <aside class="shop-sidebar">
+
+    <div class="shop-filter-lbl"><i class="fas fa-filter"></i>Filter by Category</div>
+
+    <div class="cat-link active" onclick="filterShop('all',this)">
+      <i class="fas fa-th"></i>All Products<span class="cat-ct">24</span>
+    </div>
+    <div class="cat-link" onclick="filterShop('printing',this)">
+      <i class="fas fa-print"></i>Digital Printing<span class="cat-ct">4</span>
+    </div>
+    <div class="cat-link" onclick="filterShop('signage',this)">
+      <i class="fas fa-sign"></i>Signage &amp; Banners<span class="cat-ct">4</span>
+    </div>
+    <div class="cat-link" onclick="filterShop('apparel',this)">
+      <i class="fas fa-tshirt"></i>Branded Apparel<span class="cat-ct">2</span>
+    </div>
+    <div class="cat-link" onclick="filterShop('sublimation',this)">
+      <i class="fas fa-mug-hot"></i>Sublimation<span class="cat-ct">2</span>
+    </div>
+    <div class="cat-link" onclick="filterShop('calendars',this)">
+      <i class="fas fa-calendar-alt"></i>Calendars<span class="cat-ct">4</span>
+    </div>
+    <div class="cat-link" onclick="filterShop('stationery',this)">
+      <i class="fas fa-pen"></i>Stationery<span class="cat-ct">4</span>
+    </div>
+    <div class="cat-link" onclick="filterShop('specialty',this)">
+      <i class="fas fa-fire"></i>Specialty Items<span class="cat-ct">4</span>
+    </div>
+
+    <!-- Sort -->
+    <div class="sort-wrap">
+      <label>Sort By</label>
+      <select id="sortSel" onchange="sortShop(this.value)">
+        <option value="default">Default</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="rating">Best Rated</option>
+        <option value="popular">Most Popular</option>
+      </select>
+    </div>
+
+    <!-- Price range -->
+    <div class="price-range">
+      <label>Max Price: <strong id="priceRangeVal">R5,000</strong></label>
+      <input type="range" id="priceRange" min="50" max="5000" step="50" value="5000"
+             oninput="filterByPrice(this.value)">
+      <div class="pr-vals"><span>R50</span><span>R5,000</span></div>
+    </div>
+
+    <!-- CTA -->
+    <div style="padding:18px 24px;">
+      <a href="../support/request-a-quote.html" class="btn btn-red" style="width:100%;justify-content:center;display:flex;padding:13px;">
+        <i class="fas fa-file-invoice"></i>&nbsp;Request a Quote
+      </a>
+    </div>
+  </aside>
+
+  <div class="shop-sidebar-vr"></div>
+
+  <!-- Main shop area -->
+  <div class="shop-main">
+
+    <!-- Toolbar -->
+    <div class="shop-toolbar">
+      <div class="shop-toolbar-count">Showing <span id="prodCount">24</span> products</div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="view-btns">
+          <button class="view-btn active" id="gridViewBtn" onclick="setView('grid')" title="Grid view"><i class="fas fa-th"></i></button>
+          <button class="view-btn" id="listViewBtn" onclick="setView('list')" title="List view"><i class="fas fa-list"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Grid -->
+    <div class="shop-grid" id="shopGrid"></div>
+
+    <!-- Load more -->
+    <div id="loadMoreRow" style="text-align:center;border-top:var(--border);display:none;">
+      <button class="btn-more" onclick="loadMore()" style="width:100%;border:none;border-right:none;border-left:none;">
+        <i class="fas fa-plus"></i>&nbsp;Load More Products
+      </button>
+    </div>
+    <div id="noMoreMsg" class="no-more" style="display:none">
+      <i class="fas fa-check-circle" style="color:var(--green);margin-right:8px"></i>All products shown
+    </div>
+
+  </div>
+</div>
+
+<div id="c-footer"></div>
+<div id="c-modals"></div>
+<div id="c-cart"></div>
+<div id="c-wa"></div>
+<script src="../../js/page-loader.js"></script>
+<script src="../../js/main.js"></script>
+<script>
+// ── Shop page script ──────────────────────────────────────────
+var shopState = { filter:'all', sort:'default', maxPrice:5000, shown:12, view:'grid' };
+
+// Product links to product category pages
+var productLinks = {
+  'printing':     '../products/digital-printing.html',
+  'signage':      '../products/signage-banners.html',
+  'apparel':      '../products/branded-apparel.html',
+  'sublimation':  '../products/sublimation-printing.html',
+  'calendars':    '../products/calendars.html',
+  'stationery':   '../products/business-cards.html',
+  'specialty':    '../products/laser-engraving.html',
+};
+
+function getFiltered() {
+  var list = (DATA||{products:[]}).products || [];
+  if (shopState.filter !== 'all') list = list.filter(p => p.cat === shopState.filter);
+  list = list.filter(p => p.price <= shopState.maxPrice);
+  switch(shopState.sort) {
+    case 'price-asc':  list = list.slice().sort((a,b) => a.price - b.price); break;
+    case 'price-desc': list = list.slice().sort((a,b) => b.price - a.price); break;
+    case 'rating':     list = list.slice().sort((a,b) => b.rating - a.rating); break;
+    case 'popular':    list = list.slice().sort((a,b) => b.reviews - a.reviews); break;
+  }
+  return list;
+}
+
+function starHtml(r) {
+  var full = Math.floor(r), half = (r % 1) >= 0.5, h = '';
+  for(var i=0;i<full;i++) h+='<i class="fas fa-star"></i>';
+  if(half) h+='<i class="fas fa-star-half-alt"></i>';
+  return h;
+}
+
+function renderShop() {
+  var grid = document.getElementById('shopGrid');
+  var ct   = document.getElementById('prodCount');
+  if (!grid) return;
+  var list = getFiltered();
+  var visible = list.slice(0, shopState.shown);
+  document.getElementById('prodCount').textContent = list.length;
+  grid.className = 'shop-grid' + (shopState.view === 'list' ? ' list-view' : '');
+
+  if (!visible.length) {
+    grid.innerHTML = '<div class="shop-empty"><i class="fas fa-search"></i><p>No products found matching your filters.</p><button class="btn btn-ink" onclick="filterShop(\'all\',null)" style="margin-top:16px;display:inline-flex;align-items:center;gap:8px"><i class="fas fa-times"></i>Clear Filters</button></div>';
+    document.getElementById('loadMoreRow').style.display = 'none';
+    document.getElementById('noMoreMsg').style.display = 'none';
+    return;
+  }
+
+  var catLink = productLinks[shopState.filter] || '';
+  grid.innerHTML = visible.map(function(p) {
+    var was = Math.floor(p.price * 1.3);
+    var badge = p.badge ? '<div class="prod-badge '+ p.badge +'">'+(p.badge==='new'?'NEW':p.badge==='hot'?'HOT':'SALE')+'</div>' : '';
+    var wl = (STATE && STATE.wishlist) ? STATE.wishlist.has(p.id) : false;
+    var link = productLinks[p.cat] || '#';
+    return '<article class="prod" data-id="'+p.id+'" data-cat="'+p.cat+'">'
+      + badge
+      + '<div class="prod-img"><img src="../../uploads/product-'+p.id+'.jpg" alt="'+p.name+'" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'">'
+      + '<div class="prod-img-fallback" style="display:none"><i class="fas '+p.icon+' prod-img-icon"></i></div>'
+      + '<div class="prod-overlay"><button class="btn-qv" onclick="KP.shop.quickView('+p.id+')"><i class="fas fa-eye"></i> Quick View</button></div>'
+      + '</div>'
+      + '<div class="prod-body">'
+      + '<div class="prod-cat">'+p.cat+'</div>'
+      + '<a href="'+link+'" class="prod-name" style="display:block;color:inherit">'+p.name+'</a>'
+      + '<div class="prod-stars">'+starHtml(p.rating)+'<span>('+p.reviews+')</span></div>'
+      + '<div class="prod-price"><span class="prod-price-now">R'+p.price+'</span><span class="prod-price-was">R'+was+'</span></div>'
+      + '<div class="prod-actions">'
+      + '<button class="btn-atc" onclick="KP.cart.add('+p.id+',\''+p.name.replace(/'/g,"&#39;")+'\','+p.price+',\''+p.icon+'\')">Add to Cart <i class="fas fa-cart-plus"></i></button>'
+      + '<button class="btn-wl'+(wl?' active':'')+'" onclick="toggleWish('+p.id+',this)"><i class="fa'+(wl?'s':'r')+' fa-heart"></i></button>'
+      + '</div></div></article>';
+  }).join('');
+
+  var more = list.length > shopState.shown;
+  document.getElementById('loadMoreRow').style.display = more ? 'block' : 'none';
+  document.getElementById('noMoreMsg').style.display = (!more && list.length > 0) ? 'block' : 'none';
+}
+
+function filterShop(cat, el) {
+  shopState.filter = cat;
+  shopState.shown = 12;
+  document.querySelectorAll('.cat-link').forEach(l => l.classList.remove('active'));
+  if (el) el.classList.add('active');
+  renderShop();
+}
+
+function sortShop(val) { shopState.sort = val; renderShop(); }
+
+function filterByPrice(val) {
+  shopState.maxPrice = parseInt(val);
+  document.getElementById('priceRangeVal').textContent = 'R' + parseInt(val).toLocaleString();
+  renderShop();
+}
+
+function setView(v) {
+  shopState.view = v;
+  document.getElementById('gridViewBtn').classList.toggle('active', v === 'grid');
+  document.getElementById('listViewBtn').classList.toggle('active', v === 'list');
+  renderShop();
+}
+
+function loadMore() { shopState.shown += 8; renderShop(); }
+
+function toggleWish(id, btn) {
+  if (!STATE || !STATE.wishlist) return;
+  var on = STATE.wishlist.has(id);
+  if (on) STATE.wishlist.delete(id); else STATE.wishlist.add(id);
+  btn.classList.toggle('active', !on);
+  btn.innerHTML = '<i class="fa'+((!on)?'s':'r')+' fa-heart"></i>';
+  var p = DATA.products.find(x => x.id === id);
+  KP.toast.show(!on ? (p.name + ' added to wishlist!') : (p.name + ' removed'), !on ? 'success' : 'info');
+}
+
+document.addEventListener('kp:ready', function() {
+  if (typeof KP !== 'undefined') { KP.cart.render(); renderShop(); }
+});
+</script>
+</body>
+</html>

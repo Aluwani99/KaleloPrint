@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>My Account — Kalelo Print</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/pages.css">
+</head>
+<body>
+<div id="c-topbar"></div>
+<div id="c-navigation"></div>
+<div class="page-banner">
+  <div class="page-banner-inner">
+    <div>
+      <div class="breadcrumb"><a href="../index.html">Home</a><i class="fas fa-chevron-right"></i><span>My Account</span></div>
+      <div class="page-banner-rule"></div>
+      <h1>My Account</h1>
+      <p class="page-banner-desc">Manage your profile, orders, wishlist and delivery details.</p>
+    </div>
+    <i class="fas fa-user-circle page-banner-icon"></i>
+  </div>
+</div>
+
+<div class="acct-grid">
+  <aside class="acct-sidebar">
+    <div class="acct-avatar">
+      <div class="acct-av" id="acctAvInitials">TK</div>
+      <div><div class="acct-av-name" id="acctSidebarName">Loading...</div><div class="acct-av-email" id="acctSidebarEmail"></div></div>
+    </div>
+    <nav class="acct-nav">
+      <a href="#" class="active" onclick="showPanel('dash',this);return false"><i class="fas fa-th-large"></i>Dashboard</a>
+      <a href="my-orders.html"><i class="fas fa-box"></i>My Orders</a>
+      <a href="#" onclick="showPanel('wish',this);return false"><i class="fas fa-heart"></i>Wishlist</a>
+      <a href="#" onclick="showPanel('prof',this);return false"><i class="fas fa-id-card"></i>Profile</a>
+      <a href="#" onclick="showPanel('addr',this);return false"><i class="fas fa-map-marker-alt"></i>Delivery Address</a>
+      <a href="#" onclick="showPanel('pass',this);return false"><i class="fas fa-lock"></i>Change Password</a>
+      <a href="request-a-quote.html"><i class="fas fa-file-invoice"></i>Request a Quote</a>
+      <a href="#" onclick="KP.toast.show('Logged out','info');return false"><i class="fas fa-sign-out-alt"></i>Logout</a>
+    </nav>
+  </aside>
+  <div style="width:3px;background:var(--ink)"></div>
+  <div class="acct-content">
+
+    <div id="panel-dash" class="acct-panel active">
+      <div class="acct-title">Dashboard</div>
+      <div class="acct-sub"><span id="dashGreeting">Welcome back. Here's your account overview.</span></div>
+      <div class="acct-stats">
+        <div class="acct-stat"><div class="acct-stat-lbl">Total Orders</div><div class="acct-stat-num" id="statOrders">—</div></div>
+        <div class="acct-stat"><div class="acct-stat-lbl">Wishlist Items</div><div class="acct-stat-num" id="statWishlist">—</div></div>
+        <div class="acct-stat"><div class="acct-stat-lbl">Total Spent</div><div class="acct-stat-num" id="statSpent">—</div></div>
+      </div>
+      <h3 style="font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:16px">Recent Orders</h3>
+      <div id="recentOrdersList">
+      <div class="order-card">
+        <div class="order-head"><span class="order-num">KP-281047</span><span class="order-date">4 Mar 2025</span><span class="status-pill processing">Processing</span></div>
+        <div class="order-body"><div><div class="order-prod-name">Business Cards (500) + A5 Flyers (200)</div><div class="order-prod-meta">ETA: 7 March 2025 · Sandton</div></div><div class="order-total"><small>Total</small>R840.00</div></div>
+      </div>
+      <div class="order-card">
+        <div class="order-head"><span class="order-num">KP-274903</span><span class="order-date">14 Feb 2025</span><span class="status-pill delivered">Delivered</span></div>
+        <div class="order-body"><div><div class="order-prod-name">Pull-Up Banners × 2</div><div class="order-prod-meta">Delivered 17 Feb 2025</div></div><div class="order-total"><small>Total</small>R1,700.00</div></div>
+      </div>
+      <div class="order-card">
+        <div class="order-head"><span class="order-num">KP-268541</span><span class="order-date">5 Jan 2025</span><span class="status-pill delivered">Delivered</span></div>
+        <div class="order-body"><div><div class="order-prod-name">A2 Wall Calendars × 50</div><div class="order-prod-meta">Delivered 8 Jan 2025</div></div><div class="order-total"><small>Total</small>R2,280.00</div></div>
+      </div>
+      <a href="my-orders.html" class="btn btn-ink" style="margin-top:8px;display:inline-flex;align-items:center;gap:8px;padding:12px 22px"><i class="fas fa-box"></i>View All Orders</a>
+    </div>
+
+    <div id="panel-wish" class="acct-panel">
+      <div class="acct-title">Wishlist</div>
+      <div class="acct-sub">Products you've saved — add to cart when you're ready.
+      <div id="wishlistGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0;border:var(--border-thick);margin-top:16px"></div></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0;border:var(--border-thick)">
+        <div style="padding:20px;border-right:var(--border);border-bottom:var(--border)"><div style="font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:6px">Signage</div><div style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:6px">Pull-Up Banner</div><div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:800">R750</div><button class="btn btn-ink" style="margin-top:12px;width:100%;justify-content:center;padding:9px 14px;font-size:11px" onclick="KP.cart.add(16,'Pull-Up Banner',750,'fa-image')"><i class="fas fa-cart-plus"></i> Add to Cart</button></div>
+        <div style="padding:20px;border-right:var(--border);border-bottom:var(--border)"><div style="font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:6px">Sublimation</div><div style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:6px">Branded Mugs</div><div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:800">R85</div><button class="btn btn-ink" style="margin-top:12px;width:100%;justify-content:center;padding:9px 14px;font-size:11px" onclick="KP.cart.add(15,'Branded Mugs',85,'fa-mug-hot')"><i class="fas fa-cart-plus"></i> Add to Cart</button></div>
+        <div style="padding:20px;border-bottom:var(--border)"><div style="font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:6px">Calendars</div><div style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:6px">A2 Wall Calendar</div><div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:800">R220</div><button class="btn btn-ink" style="margin-top:12px;width:100%;justify-content:center;padding:9px 14px;font-size:11px" onclick="KP.cart.add(1,'A2 Wall Calendar',220,'fa-calendar-alt')"><i class="fas fa-cart-plus"></i> Add to Cart</button></div>
+      </div>
+    </div>
+
+    <div id="panel-prof" class="acct-panel">
+      <div class="acct-title">Profile Details</div>
+      <div class="acct-sub">Keep your contact information up to date.</div>
+      <form onsubmit="KP.toast.show('Profile saved!','success');return false" style="max-width:520px">
+        <div class="f-grid2"><div class="f-row"><label>First Name</label><input type="text" id="profFirst" value=""></div><div class="f-row"><label>Last Name</label><input type="text" id="profLast" value=""></div></div>
+        <div class="f-row"><label>Email Address</label><input type="email" id="profEmail" value="" readonly></div>
+        <div class="f-row"><label>Phone Number</label><input type="tel" id="profPhone" value=""></div>
+        <div class="f-row"><label>Company (optional)</label><input type="text" id="profCompany" placeholder="Your company"></div>
+        <div class="f-row"><label>VAT Number (optional)</label><input type="text" id="profVat" placeholder="4xxxxxxxxx"></div>
+        <button class="f-submit" type="submit">Save Changes</button>
+      </form>
+    </div>
+
+    <div id="panel-addr" class="acct-panel">
+      <div class="acct-title">Delivery Address</div>
+      <div class="acct-sub">Your default delivery address used at checkout.</div>
+      <form onsubmit="KP.toast.show('Address saved!','success');return false" style="max-width:520px">
+        <div class="f-row"><label>Street Address</label><input type="text" id="addrStreet" placeholder="123 Main Street"></div>
+        <div class="f-row"><label>Complex / Unit (optional)</label><input type="text" id="addrUnit" placeholder="Unit 4, Building Name"></div>
+        <div class="f-grid2"><div class="f-row"><label>Suburb</label><input type="text" id="addrSuburb" placeholder="Sandton"></div><div class="f-row"><label>City</label><input type="text" id="addrCity" placeholder="Johannesburg"></div></div>
+        <div class="f-grid2"><div class="f-row"><label>Province</label><input type="text" id="addrProvince" placeholder="Gauteng"></div><div class="f-row"><label>Postal Code</label><input type="text" id="addrPostal" placeholder="2196"></div></div>
+        <button class="f-submit" type="submit">Save Address</button>
+      </form>
+    </div>
+
+    <div id="panel-pass" class="acct-panel">
+      <div class="acct-title">Change Password</div>
+      <div class="acct-sub">Use a strong, unique password to keep your account secure.</div>
+      <form onsubmit="KP.toast.show('Password updated!','success');return false" style="max-width:420px">
+        <div class="f-row"><label>Current Password</label><input type="password" placeholder="••••••••"></div>
+        <div class="f-row"><label>New Password</label><input type="password" placeholder="••••••••"></div>
+        <div class="f-row"><label>Confirm New Password</label><input type="password" placeholder="••••••••"></div>
+        <button class="f-submit" type="submit">Update Password</button>
+      </form>
+    </div>
+
+  </div>
+</div>
+<div id="c-footer"></div><div id="c-modals"></div><div id="c-cart"></div><div id="c-wa"></div>
+<script src="../../js/page-loader.js"></script>
+<script src="../../js/supabase.js"></script>
+<script src="../../js/main.js"></script>
+<script>
+document.addEventListener('kp:ready', () => { if (typeof KP !== 'undefined') KP.cart.render(); });
+
+/* Panel switching */
+function showPanel(id, link) {
+  document.querySelectorAll('.acct-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.acct-nav a').forEach(a => a.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  if (link) link.classList.add('active');
+}
+
+/* Save profile form */
+function saveProfile() {
+  const btn = document.querySelector('#panel-prof .f-submit');
+  DB.profile.save({
+    firstName: document.getElementById('profFirst')?.value,
+    lastName:  document.getElementById('profLast')?.value,
+    phone:     document.getElementById('profPhone')?.value,
+    company:   document.getElementById('profCompany')?.value,
+    vatNumber: document.getElementById('profVat')?.value,
+  }, btn);
+}
+
+/* Save address form */
+function saveAddress() {
+  const btn = document.querySelector('#panel-addr .f-submit');
+  DB.addresses.save({
+    street:     document.getElementById('addrStreet')?.value,
+    unit:       document.getElementById('addrUnit')?.value,
+    suburb:     document.getElementById('addrSuburb')?.value,
+    city:       document.getElementById('addrCity')?.value,
+    province:   document.getElementById('addrProvince')?.value,
+    postalCode: document.getElementById('addrPostal')?.value,
+  }, btn);
+}
+
+/* Change password form */
+function changePassword() {
+  const curr = document.querySelector('#panel-pass input[type=password]:nth-child(1)')?.value;
+  const newP  = document.querySelector('#panel-pass input[type=password]:nth-child(2)')?.value;
+  const conf  = document.querySelector('#panel-pass input[type=password]:nth-child(3)')?.value;
+  if (newP !== conf) { KP.toast.show('New passwords do not match', 'error'); return; }
+  const btn = document.querySelector('#panel-pass .f-submit');
+  DB.auth.changePassword(newP, btn);
+}
+
+/* Load all account data when page is ready */
+async function loadAccountData() {
+  // Redirect to login if not authenticated
+  if (!DB.auth.isLoggedIn()) {
+    window.location.href = 'register.html?from=/pages/support/my-account.html';
+    return;
+  }
+
+  // Load profile
+  const profile = await DB.profile.load();
+  if (profile) {
+    DB.profile.populate(profile);
+    // Update sidebar avatar initials
+    const av = document.getElementById('acctAvInitials');
+    if (av) av.textContent = (profile.first_name[0] + profile.last_name[0]).toUpperCase();
+    const email = document.getElementById('acctSidebarEmail');
+    if (email) email.textContent = profile.email;
+  }
+
+  // Load address
+  const addresses = await DB.addresses.load();
+  DB.addresses.populate(addresses);
+
+  // Load order stats + recent orders
+  const stats = await DB.orders.loadStats();
+  const statO = document.getElementById('statOrders');
+  const statS = document.getElementById('statSpent');
+  if (statO) statO.textContent = stats.count;
+  if (statS) statS.textContent = 'R' + stats.total.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+
+  // Load recent orders (last 3)
+  const orders = await DB.orders.loadAll();
+  const recent = orders.slice(0, 3);
+  DB.orders.renderCards(recent, 'recentOrdersList');
+
+  // Load wishlist count + items
+  const wishlist = await DB.wishlist.load();
+  const statW = document.getElementById('statWishlist');
+  if (statW) statW.textContent = wishlist.length;
+  renderWishlist(wishlist);
+}
+
+/* Render wishlist panel */
+function renderWishlist(items) {
+  const grid = document.getElementById('wishlistGrid');
+  if (!grid) return;
+  if (!items.length) {
+    grid.innerHTML = '<div style="padding:32px;text-align:center;color:var(--muted);border:var(--border-thick)">No saved items yet. <a href="/pages/shop/index.html" style="color:var(--red)">Browse products</a></div>';
+    return;
+  }
+  grid.innerHTML = items.map(w => {
+    const p = w.products;
+    if (!p) return '';
+    return `<div style="padding:20px;border-right:var(--border);border-bottom:var(--border)">
+      <div style="font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:6px">${p.categories?.name || ''}</div>
+      <div style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:6px">${p.name}</div>
+      <div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:800">R${p.base_price}</div>
+      <button class="btn btn-ink" style="margin-top:12px;width:100%;justify-content:center;padding:9px 14px;font-size:11px"
+        onclick="KP.cart.add(${p.id},'${p.name.replace(/'/g,"\\'")}',${p.base_price},'${p.icon}')">
+        <i class="fas fa-cart-plus"></i> Add to Cart
+      </button>
+    </div>`;
+  }).join('');
+}
+
+/* Logout */
+function doLogout() { DB.auth.logout(); }
+
+/* Kick off */
+window.addEventListener('load', loadAccountData);
+</script>
+</body></html>

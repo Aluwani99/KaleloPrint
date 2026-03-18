@@ -1,0 +1,106 @@
+/* ================================================================
+   SERVICES.CSS — Homepage services section (clean list layout)
+   ================================================================ */
+
+/* Section header */
+.hp-sec-head {
+  border-bottom: 1px solid var(--border-col);
+  background: var(--cream);
+}
+.hp-sec-head-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 40px 32px 32px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+}
+.hp-kicker {
+  font-size: 11px; font-weight: 700; letter-spacing: .18em;
+  text-transform: uppercase; color: var(--red); margin-bottom: 6px;
+}
+.hp-sec-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(36px, 4vw, 52px);
+  line-height: .95; color: var(--ink);
+}
+.hp-sec-link {
+  display: flex; align-items: center; gap: 8px;
+  font-family: 'Syne', sans-serif; font-size: 11.5px;
+  font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--ink); white-space: nowrap;
+  border-bottom: 1px solid var(--ink); padding-bottom: 2px;
+  transition: color var(--t), border-color var(--t);
+}
+.hp-sec-link:hover { color: var(--red); border-color: var(--red); }
+
+/* Services grid — 4 cols, 2 rows */
+.hp-services-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-left: 1px solid var(--border-col);
+  background: var(--cream);
+}
+
+.hp-svc {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 28px 24px;
+  border-right: 1px solid var(--border-col);
+  border-bottom: 1px solid var(--border-col);
+  position: relative;
+  transition: all var(--t);
+  background: #fff;
+}
+.hp-svc:hover { background: var(--ink); }
+
+.hp-svc-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 11px; color: var(--muted);
+  position: absolute; top: 16px; right: 16px;
+  letter-spacing: .08em; transition: color var(--t);
+}
+.hp-svc:hover .hp-svc-num { color: rgba(255,255,255,.2); }
+
+.hp-svc-icon {
+  width: 38px; height: 38px; background: rgba(0,0,0,.04);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; color: var(--red); flex-shrink: 0;
+  transition: all var(--t);
+}
+.hp-svc:hover .hp-svc-icon { background: rgba(255,255,255,.08); color: var(--gold); }
+
+.hp-svc-body { flex: 1; min-width: 0; }
+.hp-svc-title {
+  font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700;
+  color: var(--ink); margin-bottom: 5px; line-height: 1.25;
+  transition: color var(--t);
+}
+.hp-svc:hover .hp-svc-title { color: #fff; }
+.hp-svc-desc {
+  font-size: 12px; color: #888; line-height: 1.6;
+  transition: color var(--t);
+}
+.hp-svc:hover .hp-svc-desc { color: rgba(255,255,255,.5); }
+
+.hp-svc-arrow {
+  font-size: 11px; color: rgba(0,0,0,.2);
+  align-self: flex-end; flex-shrink: 0;
+  transition: all var(--t);
+}
+.hp-svc:hover .hp-svc-arrow { color: rgba(255,255,255,.4); transform: translateX(4px); }
+
+.hp-svc--dark {
+  background: var(--ink);
+}
+.hp-svc--dark .hp-svc-title { color: #fff; }
+.hp-svc--dark .hp-svc-desc  { color: rgba(255,255,255,.45); }
+.hp-svc--dark .hp-svc-num   { color: rgba(255,255,255,.15); }
+.hp-svc--dark .hp-svc-icon  { background: rgba(255,255,255,.07); color: var(--gold); }
+.hp-svc--dark .hp-svc-arrow { color: rgba(255,255,255,.3); }
+.hp-svc--dark:hover { background: var(--red); }
+
+@media(max-width: 1060px) { .hp-services-grid { grid-template-columns: repeat(2, 1fr); } }
+@media(max-width: 600px)  { .hp-services-grid { grid-template-columns: 1fr; } .hp-sec-head-inner { flex-direction: column; align-items: flex-start; } }
