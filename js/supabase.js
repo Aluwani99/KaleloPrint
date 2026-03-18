@@ -17,7 +17,7 @@
    ════════════════════════════════════════════════════ */
 const SUPABASE_URL  = 'https://mhwtvjhpckbtbrjumxzl.supabase.co';
 const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1od3R2amhwY2tidGJyanVteHpsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM4MzQ0OTAsImV4cCI6MjA4OTQxMDQ5MH0.6KRT6V5q3eRSPAiSusIajEenGjqevncyzW8m7Indy-0';   // ← see instructions below
-const SITE_BASE     = '/kalelo-prints';   // ← '/kalelo-print' for GitHub Pages, '' for custom domain
+const SITE_BASE     = '/kaleloPrint';   // ← '/kalelo-print' for GitHub Pages, '' for custom domain
 /* ════════════════════════════════════════════════════ */
 
 /* ── Helper: build a full URL that works on any host ── */
